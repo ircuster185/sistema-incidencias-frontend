@@ -1,1 +1,492 @@
-/* You can add global styles to this file, and also import other style files */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@layer base {
+    body {
+        @apply bg-gray-50 text-gray-900 antialiased;
+        font-feature-settings: 'ss01', 'ss02', 'cv01', 'cv02';
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        @apply font-bold tracking-tight;
+    }
+}
+
+/* Componentes personalizados */
+@layer components {
+    .glass-card {
+        @apply backdrop-blur-sm bg-white/80 border border-white/20 shadow-glass;
+    }
+
+    .gradient-border {
+        @apply relative;
+
+        &::before {
+            content: '';
+            @apply absolute inset-0 rounded-2xl p-px bg-gradient-to-r from-primary-500/20 to-blue-500/20 -z-10;
+        }
+    }
+
+    .hover-lift {
+        @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-xl;
+    }
+
+    .status-badge {
+        @apply px-3 py-1.5 rounded-full text-xs font-semibold inline-flex items-center space-x-1;
+    }
+
+    .status-abierta {
+        @apply bg-gradient-to-r from-red-50 to-red-100 text-red-700 border border-red-200;
+    }
+
+    .status-asignada {
+        @apply bg-gradient-to-r from-yellow-50 to-yellow-100 text-yellow-700 border border-yellow-200;
+    }
+
+    .status-en-progreso {
+        @apply bg-gradient-to-r from-blue-50 to-blue-100 text-blue-700 border border-blue-200;
+    }
+
+    .status-resuelta {
+        @apply bg-gradient-to-r from-green-50 to-green-100 text-green-700 border border-green-200;
+    }
+
+    .status-cerrada {
+        @apply bg-gradient-to-r from-gray-50 to-gray-100 text-gray-700 border border-gray-200;
+    }
+
+    .prioridad-alta {
+        @apply bg-gradient-to-r from-red-500 to-red-600 text-white;
+    }
+
+    .prioridad-media {
+        @apply bg-gradient-to-r from-yellow-500 to-yellow-600 text-white;
+    }
+
+    .prioridad-baja {
+        @apply bg-gradient-to-r from-green-500 to-green-600 text-white;
+    }
+}
+
+/* Animaciones */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse-ring {
+    0% {
+        transform: scale(0.8);
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: scale(1);
+        opacity: 0.4;
+    }
+
+    100% {
+        transform: scale(0.8);
+        opacity: 0.8;
+    }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.animate-slide-in-left {
+    animation: slideInLeft 0.4s ease-out;
+}
+
+.animate-pulse-ring {
+    animation: pulse-ring 2s infinite;
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    @apply bg-gray-100 rounded-full;
+}
+
+::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 rounded-full hover:bg-gray-400 transition-colors;
+}
+
+/* CORRECCIÓN PARA PRIMENG TOAST */
+.p-toast {
+    .p-toast-message {
+        @apply rounded-lg shadow-lg border border-gray-200;
+
+        &.p-toast-message-success {
+            @apply bg-gradient-to-r from-green-50 to-green-100 border-green-200;
+
+            .p-toast-message-content {
+                @apply text-green-800;
+
+                .p-toast-message-icon {
+                    @apply text-green-600;
+                }
+
+                .p-toast-message-text {
+                    .p-toast-summary {
+                        @apply font-bold text-green-900;
+                    }
+
+                    .p-toast-detail {
+                        @apply text-green-700;
+                    }
+                }
+            }
+        }
+
+        &.p-toast-message-error {
+            @apply bg-gradient-to-r from-red-50 to-red-100 border-red-200;
+
+            .p-toast-message-content {
+                @apply text-red-800;
+
+                .p-toast-message-icon {
+                    @apply text-red-600;
+                }
+
+                .p-toast-message-text {
+                    .p-toast-summary {
+                        @apply font-bold text-red-900;
+                    }
+
+                    .p-toast-detail {
+                        @apply text-red-700;
+                    }
+                }
+            }
+        }
+
+        &.p-toast-message-warn {
+            @apply bg-gradient-to-r from-yellow-50 to-yellow-100 border-yellow-200;
+
+            .p-toast-message-content {
+                @apply text-yellow-800;
+
+                .p-toast-message-icon {
+                    @apply text-yellow-600;
+                }
+
+                .p-toast-message-text {
+                    .p-toast-summary {
+                        @apply font-bold text-yellow-900;
+                    }
+
+                    .p-toast-detail {
+                        @apply text-yellow-700;
+                    }
+                }
+            }
+        }
+
+        &.p-toast-message-info {
+            @apply bg-gradient-to-r from-blue-50 to-blue-100 border-blue-200;
+
+            .p-toast-message-content {
+                @apply text-blue-800;
+
+                .p-toast-message-icon {
+                    @apply text-blue-600;
+                }
+
+                .p-toast-message-text {
+                    .p-toast-summary {
+                        @apply font-bold text-blue-900;
+                    }
+
+                    .p-toast-detail {
+                        @apply text-blue-700;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* CORRECCIÓN PARA DATATABLE */
+.p-datatable {
+    .p-datatable-wrapper {
+        @apply rounded-lg;
+    }
+
+    .p-datatable-thead>tr>th {
+        @apply bg-gradient-to-r from-gray-50 to-gray-100 text-gray-700 font-semibold border-b border-gray-200;
+        background-color: transparent !important;
+    }
+
+    .p-datatable-tbody>tr {
+        @apply hover:bg-gray-50 transition-colors;
+        background-color: white !important;
+
+        &:nth-child(even) {
+            @apply bg-gray-50/50;
+        }
+
+        &:hover {
+            @apply bg-gray-100;
+            background-color: rgb(249 250 251) !important;
+        }
+
+        td {
+            @apply border-b border-gray-100;
+        }
+    }
+
+    /* Para filas striped */
+    &.p-datatable-striped {
+        .p-datatable-tbody>tr:nth-child(even) {
+            @apply bg-gray-50;
+            background-color: rgb(249 250 251) !important;
+        }
+    }
+}
+
+/* CORRECCIÓN PARA DIALOG */
+.p-dialog-custom .p-dialog {
+    background-color: white !important;
+    border-radius: 12px !important;
+    border: 1px solid #e5e7eb !important;
+    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1),
+        0 8px 10px -6px rgb(0 0 0 / 0.1) !important;
+    max-height: 90vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.p-dialog-custom .p-dialog-header {
+    background-color: #f9fafb !important;
+    border-bottom: 1px solid #e5e7eb !important;
+    padding: 1.5rem 1.5rem 1rem !important;
+    border-top-left-radius: 12px !important;
+    border-top-right-radius: 12px !important;
+    flex-shrink: 0 !important;
+}
+
+.p-dialog-custom .p-dialog-content {
+    background-color: white !important;
+    padding: 1rem 1.5rem !important;
+    border-bottom-left-radius: 12px !important;
+    border-bottom-right-radius: 12px !important;
+    flex: 1 1 auto !important;
+    overflow-y: auto !important;
+    max-height: 70vh !important;
+}
+
+.p-dialog-custom .p-dialog-footer {
+    background-color: #ffffff !important;
+    border-top: 1px solid #e5e7eb !important;
+    padding: 0.75rem 1.5rem !important;
+    border-bottom-left-radius: 12px !important;
+    border-bottom-right-radius: 12px !important;
+    flex-shrink: 0 !important;
+}
+
+/* Personaliza la barra de scroll */
+.p-dialog-custom .p-dialog-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.p-dialog-custom .p-dialog-content::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.p-dialog-custom .p-dialog-content::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+.p-dialog-custom .p-dialog-content::-webkit-scrollbar-thumb:hover {
+    background: #a1a1a1;
+}
+
+/* Mejoras para PrimeNG - General */
+.p-card {
+    @apply rounded-2xl border border-gray-200;
+
+    .p-card-title {
+        @apply text-xl font-bold text-gray-900;
+    }
+
+    .p-card-subtitle {
+        @apply text-gray-600;
+    }
+}
+
+.p-button {
+    @apply rounded-lg font-medium transition-all duration-200;
+
+    &.p-button-primary {
+        @apply bg-gradient-to-r from-primary-500 to-primary-600 border-none;
+
+        &:hover {
+            @apply from-primary-600 to-primary-700 shadow-lg;
+        }
+    }
+
+    &.p-button-success {
+        @apply bg-gradient-to-r from-green-500 to-green-600 border-none;
+    }
+
+    &.p-button-warning {
+        @apply bg-gradient-to-r from-yellow-500 to-yellow-600 border-none;
+    }
+
+    &.p-button-danger {
+        @apply bg-gradient-to-r from-red-500 to-red-600 border-none;
+    }
+
+    &.p-button-info {
+        @apply bg-gradient-to-r from-blue-500 to-blue-600 border-none text-white;
+    }
+
+    &.p-button-info:hover {
+        @apply from-blue-600 to-blue-700 shadow-lg;
+    }
+}
+
+.p-inputtext {
+    @apply rounded-lg border-gray-300;
+
+    &:enabled:hover {
+        @apply border-primary-400;
+    }
+
+    &:enabled:focus {
+        @apply border-primary-500 ring-2 ring-primary-200;
+    }
+}
+
+.p-dropdown {
+    @apply rounded-lg;
+
+    .p-dropdown-label {
+        @apply text-gray-900;
+    }
+}
+
+.p-tag {
+    @apply rounded-full font-medium px-3 py-1;
+}
+
+.p-progressbar {
+    @apply rounded-full overflow-hidden;
+
+    .p-progressbar-value {
+        @apply rounded-full;
+    }
+}
+
+/* Utilidades */
+.truncate-2-lines {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.gradient-text {
+    @apply bg-gradient-to-r from-primary-600 to-blue-600 bg-clip-text text-transparent;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+    }
+}
+
+.p-tooltip .p-tooltip-text {
+    background-color: #111827 !important;
+    /* gray-900 */
+    color: white !important;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.2);
+}
+
+.p-tooltip.p-tooltip-top .p-tooltip-arrow {
+    border-top-color: #111827 !important;
+}
+
+.p-tooltip.p-tooltip-bottom .p-tooltip-arrow {
+    border-bottom-color: #111827 !important;
+}
+
+.action-btn {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0.35rem !important;
+    min-width: auto !important;
+}
+
+/* Quita fondo al hover de PrimeNG */
+.action-btn:hover {
+    background: #f3f4f6 !important;
+    /* gray-100 */
+}
+
+
+/* Colores de iconos */
+
+.edit-btn .pi {
+    color: #f59e0b;
+    /* amarillo lápiz */
+}
+
+.success-btn .pi {
+    color: #22c55e;
+    /* verde check */
+}
+
+.lock-btn .pi {
+    color: #f59e0b;
+    /* amarillo candado */
+}
+
+.delete-btn .pi {
+    color: #ef4444;
+    /* rojo basura */
+}
+
+/* tamaño de icono */
+.action-btn .pi {
+    font-size: 1.1rem;
+}

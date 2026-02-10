@@ -1,0 +1,211 @@
+<div class="space-y-8">
+
+  <!-- Header -->
+  <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+    <div>
+      <h1 class="text-3xl font-bold text-gray-900">Dashboard</h1>
+      <p class="text-gray-500">Resumen del sistema de incidencias</p>
+    </div>
+
+    <div class="text-sm text-gray-400">
+      Última actualización: {{ today | date:'dd/MM/yyyy HH:mm' }}
+    </div>
+  </div>
+
+  @if (loading) {
+
+    <div class="flex justify-center py-16">
+      <i class="pi pi-spin pi-spinner text-4xl text-primary-500"></i>
+    </div>
+
+  } @else {
+
+  <!-- Cards principales -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+
+    <!-- Total -->
+    <div class="rounded-xl bg-white p-5 shadow-sm border">
+      <div class="flex justify-between items-start">
+        <div>
+          <p class="text-sm text-gray-500">Total incidencias</p>
+          <p class="text-3xl font-bold mt-1">{{ dashboardData.totalIncidencias }}</p>
+        </div>
+        <div class="p-3 rounded-lg bg-blue-50">
+          <i class="pi pi-inbox text-blue-600 text-xl"></i>
+        </div>
+      </div>
+
+      <p class="mt-4 text-sm text-gray-500">
+        Activas:
+        <span class="font-semibold text-gray-700">
+          {{ dashboardData.abiertas + dashboardData.asignadas + dashboardData.enProgreso }}
+        </span>
+      </p>
+    </div>
+
+    <!-- SLA -->
+    <div class="rounded-xl bg-white p-5 shadow-sm border">
+      <div class="flex justify-between items-start">
+        <div>
+          <p class="text-sm text-gray-500">SLA cumplido</p>
+          <p class="text-3xl font-bold mt-1">
+            {{ dashboardData.porcentajeSLACumplido | number:'1.0-0' }}%
+          </p>
+        </div>
+        <div class="p-3 rounded-lg bg-green-50">
+          <i class="pi pi-check-circle text-green-600 text-xl"></i>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <p-progressBar
+          [value]="dashboardData.porcentajeSLACumplido"
+          [showValue]="false"
+          styleClass="h-2 rounded-full">
+        </p-progressBar>
+      </div>
+    </div>
+
+    <!-- Tiempo -->
+    <div class="rounded-xl bg-white p-5 shadow-sm border">
+      <div class="flex justify-between items-start">
+        <div>
+          <p class="text-sm text-gray-500">Tiempo promedio</p>
+          <p class="text-3xl font-bold mt-1">
+            {{ dashboardData.tiempoPromedioResolucion | number:'1.0-0' }}h
+          </p>
+        </div>
+        <div class="p-3 rounded-lg bg-indigo-50">
+          <i class="pi pi-clock text-indigo-600 text-xl"></i>
+        </div>
+      </div>
+
+      <p class="mt-4 text-sm text-gray-500">
+        Asignación:
+        <span class="font-medium text-gray-700">
+          {{ dashboardData.tiempoPromedioAsignacion | number:'1.1-1' }}h
+        </span>
+      </p>
+    </div>
+
+    <!-- Prioridades -->
+    <div class="rounded-xl bg-white p-5 shadow-sm border">
+      <div class="flex justify-between items-start">
+        <div>
+          <p class="text-sm text-gray-500 mb-3">Prioridades</p>
+
+          <div class="flex gap-6">
+            <div>
+              <p class="text-lg font-bold text-red-600">{{ dashboardData.prioridadAlta }}</p>
+              <p class="text-xs text-gray-500">Alta</p>
+            </div>
+            <div>
+              <p class="text-lg font-bold text-yellow-600">{{ dashboardData.prioridadMedia }}</p>
+              <p class="text-xs text-gray-500">Media</p>
+            </div>
+            <div>
+              <p class="text-lg font-bold text-green-600">{{ dashboardData.prioridadBaja }}</p>
+              <p class="text-xs text-gray-500">Baja</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-lg bg-purple-50">
+          <i class="pi pi-flag text-purple-600 text-xl"></i>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- Gráficos -->
+  <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+
+    <!-- Estados -->
+    <div class="rounded-xl bg-white p-6 shadow-sm border">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-lg font-semibold">Distribución por estado</h3>
+        <i class="pi pi-chart-pie text-primary-500"></i>
+      </div>
+
+      <div class="h-72">
+        <p-chart type="pie" [data]="chartData" [options]="chartOptions"></p-chart>
+      </div>
+    </div>
+
+    <!-- Responsables -->
+    <div class="rounded-xl bg-white p-6 shadow-sm border">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-lg font-semibold">Top responsables</h3>
+        <i class="pi pi-users text-primary-500"></i>
+      </div>
+
+      <div class="space-y-3">
+
+        @for (resp of topResponsables; track resp.nombre) {
+
+          <div class="flex items-center justify-between rounded-lg border p-3 hover:bg-gray-50">
+
+            <div class="flex items-center gap-3">
+              <div class="h-9 w-9 rounded-full bg-primary-100 flex items-center justify-center">
+                <i class="pi pi-user text-primary-600"></i>
+              </div>
+
+              <div>
+                <p class="font-medium text-gray-900">{{ resp.nombre }}</p>
+                <p class="text-xs text-gray-500">{{ resp.cantidad }} incidencias</p>
+              </div>
+            </div>
+
+            <span class="text-sm font-semibold text-primary-600">
+              {{ (resp.cantidad / dashboardData.totalIncidencias * 100) | number:'1.0-0' }}%
+            </span>
+
+          </div>
+
+        }
+
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- Departamentos -->
+  <div class="rounded-xl bg-white p-6 shadow-sm border">
+
+    <div class="flex justify-between items-center mb-5">
+      <h3 class="text-lg font-semibold">Incidencias por departamento</h3>
+      <i class="pi pi-building text-primary-500"></i>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+
+      @for (item of departamentosData?.labels || []; track item; let i = $index) {
+
+        <div class="rounded-lg border p-4 hover:shadow-sm">
+
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-sm font-medium text-gray-800">{{ item }}</span>
+            <span class="font-semibold text-primary-600">
+              {{ departamentosData.datasets[0].data[i] }}
+            </span>
+          </div>
+
+          <p-progressBar
+            [value]="(departamentosData.datasets[0].data[i] / dashboardData.totalIncidencias) * 100"
+            [showValue]="false"
+            styleClass="h-1 rounded-full">
+          </p-progressBar>
+
+        </div>
+
+      }
+
+    </div>
+  </div>
+
+  }
+
+</div>

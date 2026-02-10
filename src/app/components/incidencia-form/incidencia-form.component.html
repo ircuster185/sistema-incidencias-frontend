@@ -1,0 +1,316 @@
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <p-toast position="top-right"></p-toast>
+
+  <!-- Header -->
+  <div class="mb-8 text-center">
+    <div class="inline-flex items-center justify-center h-16 w-16 rounded-2xl bg-gradient-to-br from-primary-50 to-blue-50 mb-4">
+      <i [class]="isEditMode ? 'pi pi-file-edit text-3xl text-primary-600' : 'pi pi-plus-circle text-3xl text-primary-600'"></i>
+    </div>
+    <h1 class="text-3xl font-bold text-gray-900 mb-2">
+      {{ isEditMode ? 'Editar Incidencia' : 'Nueva Incidencia' }}
+    </h1>
+    <p class="text-gray-600 max-w-2xl mx-auto">
+      {{ isEditMode ? 'Actualice la información de la incidencia y registre los tiempos de seguimiento.' : 'Complete la información básica para registrar una nueva incidencia en el sistema.' }}
+    </p>
+  </div>
+
+  <!-- Formulario -->
+  <form [formGroup]="form" (ngSubmit)="guardar()" class="space-y-6">
+    <!-- Información Básica -->
+    <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100">
+      <div class="flex items-center mb-6">
+        <div class="h-10 w-10 rounded-lg bg-blue-100 flex items-center justify-center mr-3">
+          <i class="pi pi-info-circle text-blue-600"></i>
+        </div>
+        <h2 class="text-xl font-bold text-gray-900">Información Básica</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Fecha de Creación -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            <span class="text-red-500">*</span> Fecha de Creación
+          </label>
+          <input type="datetime-local" 
+                 pInputText
+                 formControlName="fechaCreacion"
+                 class="w-full"
+                 [ngClass]="{'p-invalid': form.get('fechaCreacion')?.invalid && form.get('fechaCreacion')?.touched}">
+          @if (form.get('fechaCreacion')?.invalid && form.get('fechaCreacion')?.touched) {
+            <small class="p-error block mt-1">
+              <i class="pi pi-exclamation-circle mr-1"></i>
+              Fecha de creación es requerida
+            </small>
+          }
+        </div>
+
+        <!-- Usuario -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            <span class="text-red-500">*</span> Usuario
+          </label>
+          <input type="text" 
+                 pInputText
+                 formControlName="usuario"
+                 placeholder="Ingrese el nombre del usuario"
+                 class="w-full"
+                 [ngClass]="{'p-invalid': form.get('usuario')?.invalid && form.get('usuario')?.touched}">
+          @if (form.get('usuario')?.invalid && form.get('usuario')?.touched) {
+            <small class="p-error block mt-1">
+              <i class="pi pi-exclamation-circle mr-1"></i>
+              Usuario es requerido
+            </small>
+          }
+        </div>
+
+        <!-- Departamento -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            <span class="text-red-500">*</span> Departamento
+          </label>
+          <select formControlName="departamento"
+                  class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+                  [ngClass]="{'border-red-500': form.get('departamento')?.invalid && form.get('departamento')?.touched}">
+            <option value="">Seleccionar departamento</option>
+            <option *ngFor="let depto of departamentos" [value]="depto">{{depto}}</option>
+          </select>
+          @if (form.get('departamento')?.invalid && form.get('departamento')?.touched) {
+            <small class="p-error block mt-1">
+              <i class="pi pi-exclamation-circle mr-1"></i>
+              Departamento es requerido
+            </small>
+          }
+        </div>
+
+        <!-- Responsable -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            <span class="text-red-500">*</span> Responsable
+          </label>
+          <select formControlName="responsable"
+                  class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+                  [ngClass]="{'border-red-500': form.get('responsable')?.invalid && form.get('responsable')?.touched}">
+            <option value="">Seleccionar responsable</option>
+            <option *ngFor="let resp of responsables" [value]="resp">{{resp}}</option>
+          </select>
+          @if (form.get('responsable')?.invalid && form.get('responsable')?.touched) {
+            <small class="p-error block mt-1">
+              <i class="pi pi-exclamation-circle mr-1"></i>
+              Responsable es requerido
+            </small>
+          }
+        </div>
+
+        <!-- Estado -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            <span class="text-red-500">*</span> Estado
+          </label>
+          <select formControlName="estado"
+                  class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500">
+            @for (estado of estados; track estado.value) {
+              <option [value]="estado.value" [selected]="estado.value === 'ABIERTA' && !isEditMode">
+                {{estado.label}}
+              </option>
+            }
+          </select>
+        </div>
+
+        <!-- Prioridad -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            <span class="text-red-500">*</span> Prioridad
+          </label>
+          <select formControlName="prioridad"
+                  class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500">
+            @for (prioridad of prioridades; track prioridad.value) {
+              <option [value]="prioridad.value" [selected]="prioridad.value === 'MEDIA' && !isEditMode">
+                {{prioridad.label}}
+              </option>
+            }
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Descripción y Detalles -->
+    <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100">
+      <div class="flex items-center mb-6">
+        <div class="h-10 w-10 rounded-lg bg-purple-100 flex items-center justify-center mr-3">
+          <i class="pi pi-file text-purple-600"></i>
+        </div>
+        <h2 class="text-xl font-bold text-gray-900">Descripción y Detalles</h2>
+      </div>
+
+      <!-- Descripción -->
+      <div class="mb-6">
+        <label class="block text-sm font-medium text-gray-700 mb-2">
+          <span class="text-red-500">*</span> Descripción
+        </label>
+        <textarea pInputTextarea 
+                  formControlName="descripcion"
+                  rows="4"
+                  placeholder="Describa detalladamente el problema o solicitud..."
+                  class="w-full resize-none"
+                  [ngClass]="{'p-invalid': form.get('descripcion')?.invalid && form.get('descripcion')?.touched}">
+        </textarea>
+        @if (form.get('descripcion')?.invalid && form.get('descripcion')?.touched) {
+          <small class="p-error block mt-1">
+            <i class="pi pi-exclamation-circle mr-1"></i>
+            Descripción es requerida (máximo 500 caracteres)
+          </small>
+        }
+        <div class="flex justify-between mt-2">
+          <small class="text-gray-500">
+            Proporcione todos los detalles necesarios para entender la incidencia
+          </small>
+          <small class="text-gray-500 font-medium">
+            {{ form.get('descripcion')?.value?.length || 0 }}/500 caracteres
+          </small>
+        </div>
+      </div>
+
+      <!-- Número de Caso ASInfo -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-2">
+          Número de Caso ASInfo (Opcional)
+        </label>
+        <input type="text" 
+               pInputText
+               formControlName="numeroCasoASInfo"
+               placeholder="Ej: 82637, 82716, etc."
+               class="w-full">
+        <small class="text-gray-500 mt-1 block">
+          Ingrese el número de caso asignado por el proveedor ASInfo
+        </small>
+      </div>
+    </div>
+
+    <!-- Sección de Fechas (SOLO para edición) -->
+    @if (isEditMode) {
+      <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100 animate-fade-in">
+        <div class="flex items-center mb-6">
+          <div class="h-10 w-10 rounded-lg bg-green-100 flex items-center justify-center mr-3">
+            <i class="pi pi-calendar text-green-600"></i>
+          </div>
+          <div>
+            <h2 class="text-xl font-bold text-gray-900">Seguimiento y Tiempos</h2>
+            <p class="text-sm text-gray-600">Registro de fechas importantes para el cálculo de métricas</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Fecha de Asignación -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+              Fecha de Asignación
+            </label>
+            <input type="datetime-local" 
+                   pInputText
+                   formControlName="fechaAsignacion"
+                   class="w-full">
+            <small class="text-gray-500 mt-1 block">
+              Fecha en que se asignó la incidencia al responsable
+            </small>
+          </div>
+
+          <!-- Fecha Resuelta -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+              Fecha Resuelta
+            </label>
+            <input type="datetime-local" 
+                   pInputText
+                   formControlName="fechaResuelta"
+                   class="w-full">
+            <small class="text-gray-500 mt-1 block">
+              Fecha en que se resolvió la incidencia
+            </small>
+          </div>
+
+          <!-- Fecha de Cierre -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+              Fecha de Cierre
+            </label>
+            <input type="datetime-local" 
+                   pInputText
+                   formControlName="fechaCierre"
+                   class="w-full">
+            <small class="text-gray-500 mt-1 block">
+              Fecha en que se cerró formalmente la incidencia
+            </small>
+          </div>
+
+          <!-- Campos Calculados (solo lectura) -->
+          <div class="md:col-span-2">
+            <div class="bg-gray-50 rounded-xl p-4 border border-gray-200">
+              <h3 class="text-sm font-medium text-gray-700 mb-3">Cálculos Automáticos</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="text-center p-3 bg-white rounded-lg border">
+                  <p class="text-xs text-gray-500 mb-1">Tiempo para Asignar</p>
+                  <p class="text-lg font-bold text-blue-600">{{tiempoParaAsignar || 'N/A'}}</p>
+                </div>
+                <div class="text-center p-3 bg-white rounded-lg border">
+                  <p class="text-xs text-gray-500 mb-1">Tiempo de Resolución</p>
+                  <p class="text-lg font-bold text-green-600">{{tiempoResuelta || 'N/A'}}</p>
+                </div>
+                <div class="text-center p-3 bg-white rounded-lg border">
+                  <p class="text-xs text-gray-500 mb-1">Estado SLA</p>
+                  <p class="text-lg font-bold" [ngClass]="{
+                    'text-green-600': slaCumplido,
+                    'text-red-600': !slaCumplido && slaCumplido !== undefined,
+                    'text-gray-600': slaCumplido === undefined
+                  }">
+                    {{estadoSLA || 'N/A'}}
+                  </p>
+                </div>
+              </div>
+              <small class="text-gray-500 mt-3 block">
+                * Estos cálculos se actualizan automáticamente al guardar los cambios
+              </small>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- Botones de Acción -->
+    <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100">
+      <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div class="text-sm text-gray-600">
+          <p><span class="text-red-500">*</span> Campos requeridos</p>
+          @if (isEditMode) {
+            <p class="mt-1">Los tiempos se calculan automáticamente al guardar</p>
+          }
+        </div>
+        
+        <div class="flex space-x-3">
+          <button pButton 
+                  pRipple
+                  type="button" 
+                  label="Cancelar" 
+                  icon="pi pi-times"
+                  severity="secondary"
+                  [outlined]="true"
+                  [disabled]="loading"
+                  class="px-6"
+                  [routerLink]="['/incidencias']"></button>
+          
+          <button pButton 
+                  pRipple
+                  type="submit" 
+                  [label]="isEditMode ? 'Actualizar Incidencia' : 'Crear Incidencia'" 
+                  [icon]="isEditMode ? 'pi pi-check' : 'pi pi-save'"
+                  severity="primary"
+                  [disabled]="form.invalid || loading"
+                  class="px-6">
+            @if (loading) {
+              <i class="pi pi-spin pi-spinner mr-2"></i>
+            }
+          </button>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
